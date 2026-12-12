@@ -10,7 +10,13 @@ import { errorPageHeaders, renderErrorPage, siteSecurityHeaders } from '../error
 const root = dirname(fileURLToPath(new URL('../package.json', import.meta.url)));
 const port = Number(process.env.PORTFOLIO_PORT || 4173);
 const hosts = new Set(['127.0.0.1:' + port, 'localhost:' + port]);
+const resumePath = '/assets/SwastikaSinhaResumé.pdf';
+const redirects = new Map([
+  ['/studio.html', '/blog.html'],
+  ['/assets/swastika-sinha-resume.pdf', resumePath],
+]);
 const publicFiles = new Set([
+  resumePath,
   '/index.html', '/about.html', '/blog.html', '/post.html', '/skills.html',
   '/styles.css', '/notebook.css', '/notebook.js', '/blog.js', '/journal-text.js',
   '/about-desk.css', '/about-desk.js',
@@ -132,8 +138,8 @@ const server = createServer(async (request, response) => {
     if (url?.origin !== origin) error(400, 'This request is unavailable.');
     pathname = url.pathname;
     pathname = decodeURIComponent(pathname);
-    if (pathname === '/studio.html' && ['GET', 'HEAD'].includes(request.method)) {
-      response.writeHead(307, { Location: '/blog.html' });
+    if (redirects.has(pathname) && ['GET', 'HEAD'].includes(request.method)) {
+      response.writeHead(307, { Location: encodeURI(redirects.get(pathname)) });
       return response.end();
     }
     if (isApiPath(pathname)) {

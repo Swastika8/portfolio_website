@@ -4,7 +4,8 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "redirects": [
-    { "source": "/studio.html", "destination": "/blog.html", "permanent": false }
+    { "source": "/studio.html", "destination": "/blog.html", "permanent": false },
+    { "source": "/assets/swastika-sinha-resume.pdf", "destination": "/assets/SwastikaSinhaResum%C3%A9.pdf", "permanent": false }
   ],
   "headers": [
     {
