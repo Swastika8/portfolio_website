@@ -20,6 +20,12 @@ Import this repository using the repository root as the Root Directory. The comm
 
 With the repository linked to Vercel, push to the production branch `main`. Open the new deployment in Vercel and use its **Visit** link.
 
+### Résumé
+
+The PDF and LaTeX source stay outside Git. For a local preview, use `assets/SwastikaSinhaResumé.pdf` or let the preview link to the published copy. Git builds copy the PDF from the current production site into the next static deployment. A missing or invalid PDF stops the build.
+
+To replace the PDF or recover a new deployment without a live copy, set `RESUME_PDF_BASE64` in the Vercel project environment to the base64-encoded PDF and redeploy. This value overrides the local and published copies. Keep it out of the repository.
+
 ## Publish a blog post
 
 Add one Markdown file to `posts/` and commit it to Git. See [the post format](posts/README.md). The public Blog loads on the local preview and on Vercel without an account.

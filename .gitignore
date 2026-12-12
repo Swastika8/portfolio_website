@@ -1,3 +1,12 @@
 /.portfolio-data/
 /dist/
 /.vercel/
+
+# Keep the résumé, editable source, and export files out of version control.
+/assets/*[Rr]esum*.pdf
+/resume/
+/tmp/pdfs/
+/output/pdf/
+/*[Rr]esum*.pdf
+/*[Rr]esum*.tex
+/*[Oo]verleaf*.zip

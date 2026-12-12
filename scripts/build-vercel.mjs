@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderErrorPage } from '../error-pages.mjs';
 import { listPosts, summarizePosts } from './blog-content.mjs';
+import { includeResume } from './resume.mjs';
 
 const root = await realpath(fileURLToPath(new URL('../', import.meta.url)));
 const posts = await listPosts();
@@ -21,6 +22,7 @@ const publicFiles = [
   'assets', 'projects', 'play',
 ];
 await Promise.all(publicFiles.map((file) => cp(join(root, file), join(output, file), { recursive: true })));
+await includeResume(output);
 
 const blogData = join(output, 'blog-data');
 await mkdir(blogData);

@@ -4,13 +4,13 @@ import { createServer } from 'node:http';
 import { dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { listPosts, readPost, summarizePosts } from './blog-content.mjs';
+import { publishedResume, resumePath } from './resume.mjs';
 import { compareContracts } from '../schema-check.mjs';
 import { errorPageHeaders, renderErrorPage, siteSecurityHeaders } from '../error-pages.mjs';
 
 const root = dirname(fileURLToPath(new URL('../package.json', import.meta.url)));
 const port = Number(process.env.PORTFOLIO_PORT || 4173);
 const hosts = new Set(['127.0.0.1:' + port, 'localhost:' + port]);
-const resumePath = '/assets/SwastikaSinhaResumé.pdf';
 const redirects = new Map([
   ['/studio.html', '/blog.html'],
   ['/assets/swastika-sinha-resume.pdf', resumePath],
@@ -115,6 +115,10 @@ async function serveFile(request, response, pathname) {
     metadata = await stat(filepath);
   } catch (failure) {
     if (failure.code !== 'ENOENT') throw failure;
+    if (path === resumePath) {
+      response.writeHead(307, { Location: publishedResume });
+      return response.end();
+    }
   }
   if (!metadata?.isFile()) error(404, 'This page is unavailable.');
   const etag = '"' + metadata.size.toString(16) + '-' + Math.trunc(metadata.mtimeMs).toString(16) + '"';
