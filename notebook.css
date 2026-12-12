@@ -1028,7 +1028,7 @@ body:not(.notebook-home, .journal-index) .site-header .brand::after {
   gap: 1rem;
 }
 
-.skills-grid h2 { font-size: clamp(1.8rem, 3.4vw, 2.55rem); }
+.skills-grid h2 { font-size: clamp(1.8rem, 3.4vw, 2.2rem); text-wrap: balance; }
 .skills-grid .link-row { margin-top: 0.9rem; gap: 0.4rem 1rem; }
 .skill-list { margin: 0.85rem 0 0; padding-inline-start: 1.2rem; }
 .skill-list li + li { margin-top: 0.18rem; }
