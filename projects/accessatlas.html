@@ -18,11 +18,15 @@
       <a class="brand" href="../index.html" aria-label="Swastika Sinha home">SS<span>.</span></a>
       <nav class="site-nav notebook-nav" aria-label="Main navigation">
         <a href="../index.html#work">Work</a>
-        <a href="../index.html#milestones">Milestones</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../skills.html">Skills</a>
         <a href="../blog.html">Blog</a>
         <a href="../about.html">About</a>
       </nav>
-      <a class="button button-outline" href="../assets/swastika-sinha-resume.pdf" download>Résumé</a>
+      <div class="header-actions">
+        <a class="header-contact" href="../index.html#contact">Contact</a>
+        <a class="button button-outline" href="../assets/swastika-sinha-resume.pdf" target="_blank" rel="noopener" aria-label="View résumé (PDF, opens in a new tab)">Résumé <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </header>
 
@@ -31,18 +35,19 @@
       <div>
         <a class="text-link back-link" href="../index.html#work">All selected work</a>
         <h1>AccessAtlas</h1>
-        <p>Crowdsourced accessibility information for public places.</p>
+        <p>A map for checking whether a place has the access features you need before you leave home.</p>
       </div>
     </header>
 
     <div class="import-layout">
       <article class="post-paper post-content">
-        <h2>Finding out before you go</h2>
-        <p>I built AccessAtlas to make questions about step-free entrances, elevators, and accessible washrooms easier to answer before a visit.</p>
-        <p>The map centers on individual facilities and community observations. Someone can look up a place, filter by the feature they need, and contribute an observation when the information changes.</p>
+        <h2>Can I get inside?</h2>
+        <p>A building can have an elevator and still have steps at the entrance. I built AccessAtlas so people can search for specific features, including step-free entrances, elevators and accessible washrooms.</p>
+        <p>I used PostGIS for location searches, Spring Boot for the API and React for the map and filters.</p>
 
-        <h2>Handling uncertainty</h2>
-        <p>Accessibility details can change over time. The data model keeps places, facilities, and reports separate so a facility can have a history of observations. Missing information is recorded as unknown, and the reporting workflow is designed to support confirmation and review.</p>
+        <h2>Keeping uncertainty visible</h2>
+        <p>When no one has checked an entrance yet, a simple yes or no would mislead someone planning a trip. I modeled places, facilities and community reports separately. Each facility keeps a history of observations, and missing information stays unknown.</p>
+        <p>For example, if someone reports a broken elevator, an earlier report that the elevator worked still belongs in its history.</p>
       </article>
 
       <aside class="journal-margin" aria-labelledby="accessatlas-notes-title">
@@ -51,13 +56,13 @@
         <dl class="case-facts">
           <div><dt>My role</dt><dd>Full-stack development</dd></div>
           <div><dt>Core stack</dt><dd>React, TypeScript, Java, Spring Boot, PostgreSQL, PostGIS</dd></div>
-          <div><dt>Status</dt><dd>Deployment pending</dd></div>
+          <div><dt>Data model</dt><dd>Places, facilities and community reports</dd></div>
         </dl>
       </aside>
     </div>
     <nav class="case-footer-nav" aria-label="Project navigation">
       <a class="text-link" href="../index.html#work">All selected work</a>
-      <a class="text-link" href="enola.html">Next project · Enola ETL</a>
+      <a class="text-link" href="import-check.html">Next project · Import Check</a>
     </nav>
   </main>
 

@@ -20,11 +20,15 @@
       <a class="brand" href="index.html" aria-label="Swastika Sinha home">SS<span>.</span></a>
       <nav class="site-nav notebook-nav" aria-label="Main navigation">
         <a href="index.html#work">Work</a>
-        <a href="index.html#milestones">Milestones</a>
+        <a href="#experience">Experience</a>
+        <a href="skills.html">Skills</a>
         <a href="blog.html">Blog</a>
         <a href="about.html" aria-current="page">About</a>
       </nav>
-      <a class="button button-outline" href="assets/swastika-sinha-resume.pdf" download>Résumé</a>
+      <div class="header-actions">
+        <a class="header-contact" href="index.html#contact">Contact</a>
+        <a class="button button-outline" href="assets/swastika-sinha-resume.pdf" target="_blank" rel="noopener" aria-label="View résumé (PDF, opens in a new tab)">Résumé <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </header>
 
@@ -40,8 +44,8 @@
           <span class="paperclip" aria-hidden="true"></span>
           <p class="notebook-label">Swastika Sinha</p>
           <h1 id="about-title">About me</h1>
-          <p>I’m an Information Technology undergraduate. I like tracing what goes wrong on screen back to the code or data behind it. A good fix gives someone one less thing to work around.</p>
-          <p>Outside work, I love playing games. I also write poetry as <em>Annelise Vale</em> and study Japanese.</p>
+          <p>What happens if someone clicks “Import” twice? I love questions like that. They take me from a button on a screen all the way down to a database transaction. In <a href="projects/enola.html">Enola</a>, both clicks lead to the same receipt.</p>
+          <p>I’m studying Information Technology at PCCOE. Away from work, I love playing games. I also write poetry as <em>Annelise Vale</em> and study Japanese.</p>
           <p class="desk-light-note">The desk keeps your hours. Sunshine on the papers by day, moonlight on the mess after dark.</p>
           <div class="link-row">
             <a class="text-link" href="#experience">Experience</a>
@@ -58,7 +62,8 @@
         <aside class="desk-sheet desk-education" aria-labelledby="education-title">
           <span class="paperclip" aria-hidden="true"></span>
           <h2 id="education-title">Education</h2>
-          <p>B.Tech in Information Technology at PCCOE</p>
+          <p>B.Tech in Information Technology</p>
+          <p>Pimpri Chinchwad College of Engineering (PCCOE)</p>
           <p>CGPA 9.32/10</p>
           <p>Expected graduation in 2028</p>
         </aside>
@@ -75,11 +80,11 @@
               <time datetime="2026-12">December 2026</time>
             </header>
             <ul class="experience-details">
-              <li>Fixed TypeScript bugs in Property Manager, including asset sorting, image uploads in email, e-signing, and bank-account eligibility. Submitted changes through pull requests.</li>
-              <li>Ran functional tests for Property Manager and Landlord workflows. Documented expected and actual results, defects, and what changed on retest.</li>
+              <li>Fixed asset sorting, email image uploads, e-signing and bank account eligibility checks in Property Manager. Submitted the TypeScript fixes through Git pull requests.</li>
+              <li>Tested Property Manager and Landlord workflows, recorded where the results differed from expectations and retested fixes.</li>
             </ul>
           </article>
-          <article class="experience-entry" aria-labelledby="amns-role">
+          <article class="experience-entry" id="amns" aria-labelledby="amns-role">
             <header class="experience-heading">
               <div>
                 <p class="notebook-label">ArcelorMittal Nippon Steel</p>
@@ -88,8 +93,8 @@
               <time datetime="2026-06">June 2026</time>
             </header>
             <ul class="experience-details">
-              <li>Developed features for AMNS Launcher, an internal tools portal, in React, TypeScript, and Node.js. Integrated a third-party API and handled asynchronous responses and errors.</li>
-              <li>Implemented authentication and access controls, connected Flutter workflows to backend REST services, and worked with engineers to debug and deliver features.</li>
+              <li>Built features for AMNS Launcher, an internal portal, using React, TypeScript and Node.js. Integrated a third-party API and handled asynchronous responses and errors.</li>
+              <li>Implemented authentication and access controls. Connected Flutter workflows to REST services and worked with other engineers to debug the integration.</li>
             </ul>
           </article>
         </section>
@@ -98,10 +103,11 @@
           <span class="washi" aria-hidden="true"></span>
           <h2 id="toolkit-title"><a class="desk-skills-link" href="skills.html" aria-label="My toolkit, view all skills" title="View all skills">My toolkit</a></h2>
           <dl class="toolkit">
-            <div><dt>Backend</dt><dd>FastAPI, Flask, Node.js</dd></div>
-            <div><dt>Data</dt><dd>Python, PostgreSQL, SQL</dd></div>
+            <div><dt>Backend</dt><dd>FastAPI, Spring Boot, Node.js</dd></div>
+            <div><dt>Data</dt><dd>Python, SQL, PostgreSQL</dd></div>
             <div><dt>Interfaces</dt><dd>React, TypeScript, Flutter</dd></div>
           </dl>
+          <a class="text-link" href="skills.html">All technical skills <span aria-hidden="true">→</span></a>
         </aside>
 
         <nav class="desk-sheet desk-links" aria-label="Find me elsewhere">

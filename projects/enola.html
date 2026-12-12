@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Swastika Sinha’s Python pipeline for migrating spreadsheet records to PostgreSQL.">
+  <meta name="description" content="How Swastika Sinha migrated 1,043 spreadsheet records to PostgreSQL and tested Enola ETL against concurrent retries and schema changes.">
   <meta name="theme-color" content="#e8eddf">
   <title>Enola ETL — Swastika Sinha</title>
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
@@ -19,11 +19,15 @@
       <a class="brand" href="../index.html" aria-label="Swastika Sinha home">SS<span>.</span></a>
       <nav class="site-nav notebook-nav" aria-label="Main navigation">
         <a href="../index.html#work">Work</a>
-        <a href="../index.html#milestones">Milestones</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../skills.html">Skills</a>
         <a href="../blog.html">Blog</a>
         <a href="../about.html">About</a>
       </nav>
-      <a class="button button-outline" href="../assets/swastika-sinha-resume.pdf" download>Résumé</a>
+      <div class="header-actions">
+        <a class="header-contact" href="../index.html#contact">Contact</a>
+        <a class="button button-outline" href="../assets/swastika-sinha-resume.pdf" target="_blank" rel="noopener" aria-label="View résumé (PDF, opens in a new tab)">Résumé <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </header>
 
@@ -31,10 +35,11 @@
     <section class="desk-scene ledger-scene" aria-labelledby="enola-title">
       <div class="container scene-grid ledger-desk">
         <header class="case-opening ledger-opening">
+          <span class="washi" aria-hidden="true"></span>
           <a class="text-link back-link" href="../index.html#work">All selected work</a>
           <p class="label">Data engineering</p>
           <h1 id="enola-title">Enola ETL</h1>
-          <p>A Python pipeline that takes inconsistent spreadsheet rows and prepares them for a relational database.</p>
+          <p>I processed 1,043 spreadsheet records for a PostgreSQL migration. Enola lets a reviewer check each import plan and keeps a receipt so the operator can safely retry.</p>
           <a class="button button-primary" href="https://github.com/Swastika8/Enola-ETL">View source on GitHub</a>
         </header>
       </div>
@@ -42,22 +47,37 @@
 
     <div class="container case-body">
       <article class="paper case-paper">
-        <h2>Cleaning records before loading</h2>
-        <p>I built the pipeline to extract Excel data, normalize types and formats, validate records, and handle duplicates before loading into PostgreSQL.</p>
-        <p>The migration processed 1,043 source records and involved resolving unique-key and foreign-key conflicts across related tables.</p>
+        <h2>From spreadsheet to database</h2>
+        <p>My Python pipeline normalized types, checked for duplicates and helped me resolve unique-key and foreign-key conflicts across related tables. Enola reports errors against the original spreadsheet row, so the person fixing a value can find it even after mapping or skipping columns.</p>
+        <p><a class="text-link" href="../post.html?id=2026-11-21-when-two-spreadsheet-rows-are-one-record">How I decide when two rows represent one record</a></p>
+
+        <h2>Making a retry safe</h2>
+        <p>Imagine the database commits an import and the connection drops before the user sees the result. They’ll probably try again. I wanted that second click to show them what happened the first time.</p>
+        <p>I gave each import a stable ID based on its source, worksheet, mapping, destination and match key. Enola writes the rows and the receipt in one transaction. A repeat request for a completed import returns that receipt.</p>
+        <div class="link-row case-links">
+          <a class="text-link" href="https://github.com/Swastika8/Enola-ETL/blob/a6d52863dfd0b1f2c0adae343bf78590dd22ad07/imports.py#L255-L273">Transaction code</a>
+          <a class="text-link" href="https://github.com/Swastika8/Enola-ETL/blob/a6d52863dfd0b1f2c0adae343bf78590dd22ad07/tests/test_imports.py#L75-L109">Concurrent retry test</a>
+        </div>
+
+        <h2>Two failure cases I tested</h2>
+        <p><strong>Two workers start together.</strong> In the SQLite test, both workers run the same approved two-row import. They get the same receipt ID. After reopening the database and retrying, the table still has two rows.</p>
+        <p><strong>The table changes after approval.</strong> A second test adds a column between review and execution. Enola stops the import and requires approval of the revised plan before it writes the row.</p>
+        <p><a class="text-link" href="https://github.com/Swastika8/Enola-ETL/blob/a6d52863dfd0b1f2c0adae343bf78590dd22ad07/tests/test_imports.py#L140-L157">Schema change test</a></p>
       </article>
       <aside class="sticky case-note">
         <h2 class="sticky-title">Project notes</h2>
         <dl class="case-facts">
           <div><dt>My role</dt><dd>Pipeline development and database migration</dd></div>
-          <div><dt>Technologies</dt><dd>Python, Flask, PostgreSQL, SQL</dd></div>
+          <div><dt>Technologies</dt><dd>Python, pandas, SQLAlchemy, Streamlit</dd></div>
+          <div><dt>Destinations</dt><dd>PostgreSQL, MySQL and SQLite</dd></div>
         </dl>
+        <a class="text-link" href="https://github.com/Swastika8/Enola-ETL#run-locally">Run the sample migration</a>
       </aside>
     </div>
 
     <nav class="container case-footer-nav" aria-label="Project navigation">
       <a class="text-link" href="../index.html#work">All selected work</a>
-      <a class="text-link" href="import-check.html">Next project · Import Check</a>
+      <a class="text-link" href="accessatlas.html">Next project · AccessAtlas</a>
     </nav>
   </main>
 

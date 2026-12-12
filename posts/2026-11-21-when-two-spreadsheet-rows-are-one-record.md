@@ -6,7 +6,7 @@ Enola is a Python project I built to move Excel data into a database. The app pr
 
 ## Start with what the ID means
 
-Here are the fictional rows from the portfolio demo. The spaces inside the first ID are intentional.
+Here are three fictional rows. The spaces inside the first ID are intentional.
 
 ```text
 Excel row  Record ID   Team     Date

@@ -185,6 +185,8 @@
 }
 
 .desk-bio p:not(.notebook-label) { max-width: 43ch; }
+.desk-bio p a { text-decoration-color: #98703f; text-underline-offset: 0.18em; }
+#education-title { scroll-margin-top: 8.5rem; }
 .desk-bio .desk-light-note { color: #705062; font: 650 1.35rem/1.22 var(--hand); }
 .desk-bio .link-row { margin-top: 1.1rem; }
 
@@ -253,6 +255,7 @@
 .desk-skills-link { text-decoration-color: #a67c57; text-decoration-thickness: 1px; text-underline-offset: 0.13em; }
 .desk-skills-link:hover { text-decoration-thickness: 2px; }
 .desk-toolkit .toolkit { margin-top: 0.78rem; }
+.desk-toolkit > .text-link { display: inline-block; margin-top: 0.45rem; }
 .desk-toolkit .toolkit dd { color: var(--desk-ink); overflow-wrap: anywhere; }
 
 .desk-links {

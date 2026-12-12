@@ -3,13 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Swastika Sinha’s work on orbital visualization and efficient searches for nearby satellite objects.">
+  <meta name="description" content="Replay one ISS orbit and explore how Swastika Sinha built a satellite catalog and 3D viewer using FastAPI, SGP4 and Three.js.">
+  <meta property="og:title" content="ORION · Replay an ISS orbit with Swastika Sinha">
+  <meta property="og:image" content="https://swastikasinha.vercel.app/assets/orion-console.webp">
+  <meta property="og:description" content="A 93-minute trip around Earth from archived orbital data. Explore the replay, source and API tests.">
   <meta name="theme-color" content="#162333">
   <title>ORION — Swastika Sinha</title>
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
   <link rel="preload" href="../assets/desk/orbit.webp" as="image">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../notebook.css">
+  <link rel="stylesheet" href="orbit-replay.css">
+  <script type="module" src="orbit-replay.js"></script>
   <script src="/register-offline.js" defer fetchpriority="low"></script>
 </head>
 <body class="orbit-page">
@@ -19,11 +24,15 @@
       <a class="brand" href="../index.html" aria-label="Swastika Sinha home">SS<span>.</span></a>
       <nav class="site-nav notebook-nav" aria-label="Main navigation">
         <a href="../index.html#work">Work</a>
-        <a href="../index.html#milestones">Milestones</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../skills.html">Skills</a>
         <a href="../blog.html">Blog</a>
         <a href="../about.html">About</a>
       </nav>
-      <a class="button button-outline" href="../assets/swastika-sinha-resume.pdf" download>Résumé</a>
+      <div class="header-actions">
+        <a class="header-contact" href="../index.html#contact">Contact</a>
+        <a class="button button-outline" href="../assets/swastika-sinha-resume.pdf" target="_blank" rel="noopener" aria-label="View résumé (PDF, opens in a new tab)">Résumé <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </header>
 
@@ -32,43 +41,90 @@
       <div class="container scene-grid orbit-desk">
         <header class="case-opening">
           <a class="text-link back-link" href="../index.html#work">All selected work</a>
-          <p class="label">Orbital visualization</p>
+          <p class="label">Satellite analytics</p>
           <h1 id="orion-title">ORION</h1>
-          <p>Orbital Risk Intelligence &amp; Observation Network is a project for tracking satellites and investigating close approaches in a 3D view of Earth.</p>
+          <p>I built a satellite search API and a 3D globe. This replay traces the International Space Station’s path over Earth for 93 minutes using archived orbital data.</p>
           <a class="button button-light" href="https://github.com/Swastika8/ORION">View source on GitHub</a>
         </header>
 
-        <figure class="orbit-print">
-          <img src="../assets/orion-scene.webp" alt="Satellite models surround Earth, with the Moon visible at lower right" width="1600" height="900">
-          <figcaption>A frame from ORION’s Three.js viewer</figcaption>
+        <figure class="orbit-print" id="replay">
+          <figcaption>ISS orbit replay <span>1 Sep 2026 · Archived</span></figcaption>
+          <img id="replay-preview" src="../assets/orion-console.webp" alt="ORION mission console with the projected ground track of the International Space Station" width="1280" height="924">
+          <div id="replay-player" hidden>
+            <div class="replay-map">
+              <img src="../assets/orbit-map.webp" alt="" width="1536" height="768">
+              <svg viewBox="0 0 360 180" role="img" aria-label="Ground track for one orbit of the International Space Station. The gold line shows the path traveled.">
+                <defs>
+                  <pattern id="map-grid" width="30" height="30" patternUnits="userSpaceOnUse">
+                    <path d="M30 0H0V30" fill="none" stroke="#f0f7ff" stroke-width=".45" opacity=".36"/>
+                  </pattern>
+                </defs>
+                <rect width="360" height="180" fill="url(#map-grid)"/>
+                <g id="ground-track" fill="none" stroke-linejoin="round">
+                  <polyline id="orbit-path" stroke="#e9e0ff" stroke-width="1" stroke-dasharray="2 1.8"/>
+                  <polyline id="orbit-trail" stroke="#ffda83" stroke-width="1.4"/>
+                  <g id="station">
+                    <circle r="6.8" fill="#ffdb8f" opacity=".27"/>
+                    <circle r="3.8" fill="#ffda83" stroke="#242235" stroke-width=".85"/>
+                    <circle r="1.7" fill="#fff"/>
+                  </g>
+                </g>
+                <use href="#ground-track" x="-360"/>
+              </svg>
+            </div>
+            <div class="replay-controls">
+              <button type="button" class="button button-light" id="orbit-play">Play orbit</button>
+              <input type="range" min="0" max="120" value="0" id="orbit-time" aria-label="Position in ISS orbit">
+              <time id="orbit-clock"></time>
+            </div>
+            <dl class="replay-stats">
+              <div><dt>Latitude</dt><dd id="orbit-latitude"></dd></div>
+              <div><dt>Longitude</dt><dd id="orbit-longitude"></dd></div>
+              <div><dt>Altitude</dt><dd id="orbit-altitude"></dd></div>
+              <div><dt>Speed</dt><dd id="orbit-speed"></dd></div>
+            </dl>
+          </div>
         </figure>
       </div>
     </section>
 
     <div class="container case-body">
       <article class="paper case-paper">
-        <h2>From orbit data to a 3D view</h2>
-        <p>I worked across the stack, from FastAPI endpoints and indexed PostgreSQL queries to the Three.js viewer. ORION uses SGP4 to estimate positions for a catalog of 19,000+ orbital objects and displays them in the viewer.</p>
+        <h2>A shared clock for the globe</h2>
+        <p>Two satellites can appear close simply because their positions come from different times. I used SGP4 to calculate positions for the globe at a single UTC timestamp. The map then shows where each object in the sample was at that instant.</p>
+        <p>For a single satellite, I wanted to show how its position changes over time. I sampled one orbit at 121 points centered on the timestamp of the archived orbital data. The replay above uses those samples from my Python backend.</p>
+        <div class="link-row case-links">
+          <a class="text-link" href="https://github.com/Swastika8/ORION/blob/e3159675842c6766b1b87e044d0207c3ea3f1b6b/backend/app/orbital/snapshot.py#L85-L111">Orbit calculation</a>
+          <a class="text-link" href="https://github.com/Swastika8/ORION/blob/e3159675842c6766b1b87e044d0207c3ea3f1b6b/backend/tests/test_snapshot_api.py#L37-L79">Replay and timestamp tests</a>
+        </div>
+
+        <h2>What belongs on the map?</h2>
+        <p>The catalog combines 19,163 archived CelesTrak records with 3,317 synthetic records for testing. I made all 22,480 searchable, but only objects with orbital data can appear on the map or generate a replay.</p>
+        <p>One API test looks up a synthetic record beyond the first page of results. It checks that search finds it, that the position is empty and that a trajectory request returns HTTP 404.</p>
 
         <h2>Finding nearby objects</h2>
-        <p>Checking every possible pair gets expensive as the object catalog grows. I used a SciPy KDTree to look up nearby objects and narrow the set of pairs the system needs to check.</p>
-
-        <h2>Rendering a large catalog</h2>
-        <p>For the visualization, I used GPU instancing so many orbital objects could share geometry and render together. This avoids issuing a separate draw call for every object.</p>
+        <p>Comparing every pair of objects gets expensive as the catalog grows. I used a SciPy KDTree to find neighbors within a search radius and narrow down which pairs need a distance calculation. The console’s close approaches are simulated examples.</p>
+        <p>In the Three.js viewer, I used GPU instancing so the markers can share geometry. The console also offers a flat map for browsers without WebGL.</p>
+        <figure class="case-figure">
+          <img src="../assets/orion-scene.webp" alt="Satellite models surround Earth, with the Moon visible at lower right" width="1600" height="900" loading="lazy" decoding="async">
+          <figcaption>Earth in ORION’s Three.js viewer</figcaption>
+        </figure>
       </article>
       <aside class="sticky case-note">
         <h2 class="sticky-title">Project notes</h2>
         <dl class="case-facts">
           <div><dt>My role</dt><dd>Full-stack development</dd></div>
-          <div><dt>Technologies</dt><dd>React, TypeScript, Three.js, FastAPI, PostgreSQL, SciPy</dd></div>
-          <div><dt>Status</dt><dd>In development</dd></div>
+          <div><dt>Technologies</dt><dd>Python, FastAPI, SciPy, React, TypeScript, Three.js</dd></div>
+          <div><dt>Data</dt><dd>Archived CelesTrak orbital elements and synthetic test records</dd></div>
+          <div><dt>Map imagery</dt><dd><a href="https://svs.gsfc.nasa.gov/3615/">NASA Earth Observatory</a> · Reto Stöckli</dd></div>
         </dl>
+        <a class="text-link" href="https://github.com/Swastika8/ORION/blob/main/docs/ARCHITECTURE.md">Architecture and API</a>
       </aside>
     </div>
 
     <nav class="container case-footer-nav" aria-label="Project navigation">
       <a class="text-link" href="../index.html#work">All selected work</a>
-      <a class="text-link" href="accessatlas.html">Next project · AccessAtlas</a>
+      <a class="text-link" href="enola.html">Next project · Enola ETL</a>
     </nav>
   </main>
 

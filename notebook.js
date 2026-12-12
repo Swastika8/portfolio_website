@@ -38,6 +38,30 @@ const catTricks = [
 ];
 const catPetting = { action: 'pet', duration: 1520, atlas: 'pet', status: 'The cat closes her eyes and leans into your hand.' };
 
+const copyEmail = document.querySelector('#copy-email');
+const copyStatus = document.querySelector('#copy-status');
+if (navigator.clipboard?.writeText) {
+  copyEmail.hidden = false;
+  let feedbackTimer;
+  copyEmail.addEventListener('click', async () => {
+    clearTimeout(feedbackTimer);
+    try {
+      await navigator.clipboard.writeText(document.querySelector('#email').textContent);
+      copyStatus.textContent = 'Email copied.';
+    } catch {
+      copyStatus.textContent = 'Select the address to copy it manually.';
+    }
+    feedbackTimer = setTimeout(() => { copyStatus.textContent = ''; }, 4000);
+  });
+}
+
+// Restore the expanded list on return from an individual build note.
+function revealBuilds() {
+  if (location.hash === '#in-development-title') document.querySelector('#in-development-title').open = true;
+}
+window.addEventListener('hashchange', revealBuilds);
+revealBuilds();
+
 function read(key) {
   try { return localStorage.getItem(key); } catch { return null; }
 }

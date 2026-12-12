@@ -1,0 +1,52 @@
+.orbit-desk { grid-template-columns: minmax(0, 0.79fr) minmax(0, 1.21fr); }
+.orbit-print {
+  width: min(100%, 43rem);
+  box-shadow: 0.5rem 1rem 2.5rem #0509148c;
+  scroll-margin-top: 6rem;
+  padding: clamp(0.78rem, 1.6vw, 1.35rem);
+  transform: rotate(0.85deg);
+  border: 1px solid #b59a75;
+  border-radius: 0.28rem;
+  background: #162338;
+}
+.orbit-print [hidden] { display: none; }
+.orbit-print img { width: 100%; }
+.orbit-print > img { aspect-ratio: 1280 / 924; }
+.orbit-print figcaption, .replay-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 0.8rem;
+}
+.orbit-print figcaption {
+  padding: 0 0 0.78rem;
+  font: 400 clamp(1.85rem, 3vw, 2.45rem)/1 var(--serif);
+  color: #fff8eb;
+}
+.orbit-print figcaption span { color: #e3d2fa; font: 500 0.8125rem/1.25 var(--sans); }
+.replay-map { position: relative; overflow: hidden; background: #0e1728; }
+.replay-map img { aspect-ratio: 2; opacity: 0.64; }
+.replay-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.replay-controls { margin-top: 0.85rem; }
+.replay-controls button { width: 6rem; padding: 0.5rem; min-height: 2.6rem; }
+.replay-controls input { margin: 0; flex: 1; min-width: 5rem; height: 2rem; accent-color: #ffda83; }
+.replay-controls time, .replay-stats dd { font: 0.9rem/1.4 var(--mono); }
+.replay-controls time { color: #ffda83; }
+.replay-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; margin-top: 0.85rem; }
+.replay-stats dt { font-size: 0.8125rem; color: #bbcee6; }
+.replay-stats dd { white-space: nowrap; }
+
+@media (max-width: 54rem) {
+  .orbit-desk { grid-template-columns: minmax(0, 1fr); }
+  .orbit-scene { background-image: linear-gradient(#0e192cb5, #0e192c20), url('../assets/desk/orbit.webp'); }
+  .orbit-print { justify-self: center; transform: none; }
+  .orbit-desk .case-opening { max-width: none; }
+  .orbit-desk .case-opening > p:not(.label) { max-width: 60ch; }
+}
+
+@media (max-width: 28rem) {
+  .orbit-print { scroll-margin-top: 1rem; }
+  .replay-controls input { flex-basis: 100%; order: 1; }
+  .replay-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0.2rem; }
+}

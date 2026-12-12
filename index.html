@@ -3,11 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Swastika Sinha’s portfolio, with software development and QA experience, data engineering projects, and writing.">
+  <meta name="description" content="Swastika Sinha builds data pipelines and backend APIs with Python, SQL and Java. Explore her projects, code and internships at PropMv and ArcelorMittal Nippon Steel.">
+  <link rel="canonical" href="https://swastikasinha.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://swastikasinha.vercel.app/">
+  <meta property="og:title" content="Swastika Sinha · Software &amp; Data Engineering">
+  <meta property="og:description" content="Explore an ISS orbit, see how Enola handles duplicate imports, and read about my work at PropMv and ArcelorMittal Nippon Steel.">
+  <meta property="og:image" content="https://swastikasinha.vercel.app/assets/swastika-sinha.webp">
+  <meta property="og:image:alt" content="Swastika Sinha smiling in clear-framed glasses and a yellow top">
+  <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#f4eef8">
-  <title>Swastika’s Portfolio</title>
+  <title>Swastika Sinha’s Portfolio</title>
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
   <link rel="preload" href="assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="notebook.css">
   <script src="notebook.js" defer></script>
@@ -20,11 +29,15 @@
       <a class="brand" href="index.html" aria-label="Swastika Sinha home">SS<span>.</span></a>
       <nav class="site-nav notebook-nav" aria-label="Main navigation">
         <a href="#work">Work</a>
-        <a href="#milestones">Milestones</a>
+        <a href="#experience">Experience</a>
+        <a href="skills.html">Skills</a>
         <a href="blog.html">Blog</a>
         <a href="about.html">About</a>
       </nav>
-      <a class="button button-outline" href="assets/swastika-sinha-resume.pdf" download>Résumé</a>
+      <div class="header-actions">
+        <a class="header-contact" href="#contact">Contact</a>
+        <a class="button button-outline" href="assets/swastika-sinha-resume.pdf" target="_blank" rel="noopener" aria-label="View résumé (PDF, opens in a new tab)">Résumé <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </header>
 
@@ -34,6 +47,7 @@
         <div class="notebook-toolbar">
           <span class="notebook-mark"><span aria-hidden="true">✦</span> Swastika’s notebook</span>
           <div class="notebook-controls">
+            <a class="availability" href="#contact">Open to internships</a>
             <button type="button" class="desk-button" id="cat-toggle" aria-pressed="false" hidden>Cursor cat</button>
             <span class="visually-hidden" id="cat-status" role="status"></span>
           </div>
@@ -44,10 +58,10 @@
               <span class="paperclip" aria-hidden="true"></span>
               <p class="notebook-label">Software &amp; data engineering</p>
               <h1 id="name">Swastika<br><em>Sinha<span>.</span></em></h1>
-              <p>I build data pipelines and APIs, and test the workflows that depend on them.</p>
+              <p>I build data pipelines and backend APIs with <strong>Python, SQL and Java.</strong> I’ve worked on property management software at <a href="about.html#propmv">PropMv</a> and internal tools at <a href="about.html#amns">ArcelorMittal Nippon Steel</a>.</p>
               <div class="link-row">
-                <a class="button ink-button" href="#work">See my work</a>
-                <a class="text-link" href="#contact">Get in touch</a>
+                <a class="button ink-button" href="#work">View projects <span aria-hidden="true">↓</span></a>
+                <a class="text-link" href="#experience">Experience</a>
               </div>
               <figure class="notebook-quote">
                 <blockquote>“If there’s a problem, engineer a better answer.”</blockquote>
@@ -59,7 +73,7 @@
             <div class="desk-art" id="desk-art">
               <a class="moon-window" href="projects/orion.html" aria-labelledby="orion-window-label">
                 <img src="assets/notebook/orbit-window.webp" alt="A gold-trimmed arched window framing a crescent moon above lavender mountains" width="613" height="920" fetchpriority="high">
-                <span class="window-label" id="orion-window-label"><strong>ORION</strong><span>Read case study</span></span>
+                <span class="window-label" id="orion-window-label"><strong>ORION</strong><span>Replay an orbit</span></span>
               </a>
               <span class="orbit-sparkle sparkle-one" aria-hidden="true">✧</span>
               <span class="orbit-sparkle sparkle-two" aria-hidden="true">✦</span>
@@ -111,37 +125,79 @@
       </div>
     </section>
 
+    <section class="container career" id="experience" aria-labelledby="career-title">
+      <div class="index-heading">
+        <h2 id="career-title">Experience</h2>
+        <a class="text-link" href="about.html#experience">Full experience <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="career-entries">
+        <article>
+          <time datetime="2026-12">December 2026</time>
+          <h3><a href="about.html#propmv">PropMv</a></h3>
+          <p class="work-role">Software Development &amp; QA Intern</p>
+          <p>I fixed TypeScript bugs in asset sorting, image uploads and e-signing. I also tested workflows for property managers and landlords.</p>
+        </article>
+        <article>
+          <time datetime="2026-06">June 2026</time>
+          <h3><a href="about.html#amns">ArcelorMittal Nippon Steel</a></h3>
+          <p class="work-role">Software Engineering Intern</p>
+          <p>I built features for an internal tools portal in React and Node.js, implemented access controls and connected a Flutter app to REST APIs.</p>
+        </article>
+      </div>
+      <p class="career-education"><a href="about.html#education-title">B.Tech in Information Technology, PCCOE</a> <span>Expected 2028</span> <span>CGPA <strong>9.32/10</strong></span></p>
+    </section>
+
     <div class="container notebook-index">
       <section id="work" aria-labelledby="work-title">
         <div class="index-heading">
           <h2 id="work-title">Selected work</h2>
           <div class="link-row">
-            <a class="text-link" href="about.html#experience">Experience</a>
+            <a class="text-link" href="skills.html">Technical skills</a>
             <a class="text-link" href="https://github.com/Swastika8?tab=repositories">GitHub</a>
           </div>
         </div>
         <article class="featured-work" aria-labelledby="featured-title">
-          <figure class="featured-print">
-            <img src="assets/orion-scene.webp" alt="Satellite models surround Earth, with the Moon visible at lower right" width="1600" height="900" loading="lazy" decoding="async" fetchpriority="low">
-            <figcaption>ORION’s Three.js viewer</figcaption>
-          </figure>
+          <a class="featured-print" href="projects/orion.html#replay" aria-label="Try the ISS orbit replay in ORION">
+            <img src="assets/orion-console.webp" alt="ORION’s dashboard plots the International Space Station’s ground track on a world map" width="1280" height="924" loading="lazy" decoding="async" fetchpriority="low">
+            <span>ISS orbit replay <span aria-hidden="true">↗</span></span>
+          </a>
           <div class="featured-copy">
             <h3 id="featured-title">ORION</h3>
-            <p class="work-role">Satellite analytics and 3D visualization</p>
-            <p>I built FastAPI endpoints and indexed PostgreSQL queries for a catalog of 19,000+ orbital objects.</p>
+            <p class="work-role">Python · FastAPI · React · Three.js</p>
+            <p>I built a searchable satellite catalog and a 3D viewer using 19,163 archived orbital records. You can replay a full orbit of the International Space Station.</p>
             <div class="link-row">
-              <a class="text-link" href="projects/orion.html">Read case study</a>
+              <a class="text-link" href="projects/orion.html">Try the replay</a>
               <a class="text-link" href="https://github.com/Swastika8/ORION" aria-label="View ORION source on GitHub">Source code</a>
             </div>
           </div>
         </article>
+        <article class="featured-work enola-feature" aria-labelledby="enola-feature-title">
+          <figure class="import-receipt">
+            <figcaption>Enola · Import test</figcaption>
+            <dl>
+              <div><dt>Source rows</dt><dd>2</dd></div>
+              <div><dt>Concurrent runs</dt><dd>2</dd></div>
+              <div><dt>Rows stored</dt><dd>2</dd></div>
+              <div><dt>Receipts</dt><dd>1</dd></div>
+            </dl>
+            <a href="https://github.com/Swastika8/Enola-ETL/blob/a6d52863dfd0b1f2c0adae343bf78590dd22ad07/tests/test_imports.py#L75-L109">Read the test <span aria-hidden="true">↗</span></a>
+          </figure>
+          <div class="featured-copy">
+            <h3 id="enola-feature-title">Enola ETL</h3>
+            <p class="work-role">Python · SQLAlchemy · PostgreSQL</p>
+            <p>I processed 1,043 spreadsheet records for a PostgreSQL migration and resolved key conflicts across tables. I also tested what happens when two workers run the same import.</p>
+            <div class="link-row">
+              <a class="text-link" href="projects/enola.html">Read case study</a>
+              <a class="text-link" href="https://github.com/Swastika8/Enola-ETL" aria-label="View Enola ETL source on GitHub">Source code</a>
+            </div>
+          </div>
+        </article>
         <ul class="work-list">
-          <li><a href="projects/accessatlas.html"><span><strong>AccessAtlas</strong><small>Built geospatial search and filters for accessibility features at public places.</small></span><span class="work-tools">Spring Boot · PostGIS</span></a></li>
-          <li><a href="projects/enola.html"><span><strong>Enola ETL</strong><small>Processed 1,043 spreadsheet records and resolved database key conflicts before loading into PostgreSQL.</small></span><span class="work-tools">Python · PostgreSQL</span></a></li>
-          <li><a href="projects/import-check.html"><span><strong>Import Check</strong><small>Prototype that detects missing fields and type changes before an import.</small></span><span class="work-tools">Node.js · JSON API</span></a></li>
+          <li><a href="projects/accessatlas.html"><span><strong>AccessAtlas</strong><small>Find places with step-free access and see which facilities still need confirmation.</small></span><span class="work-tools">Spring Boot · PostGIS <span aria-hidden="true">→</span></span></a></li>
+          <li><a href="projects/import-check.html"><span><strong>Import Check</strong><small>Try the API with two sample schemas to spot missing fields and changed types.</small></span><span class="work-tools">Node.js · REST API <span aria-hidden="true">→</span></span></a></li>
         </ul>
-        <section class="work-in-development" aria-labelledby="in-development-title">
-          <h3 id="in-development-title">In development</h3>
+        <details class="work-in-development" id="in-development-title">
+          <summary>In development <span>4 projects</span></summary>
           <ul class="work-list">
             <li><a href="projects/build-notes.html#api-regression-gate">
               <span><strong>API Regression Gate</strong><small>Compare endpoint latency and error rates across builds.</small></span>
@@ -160,18 +216,26 @@
               <span class="work-tools">TypeScript · Accessibility</span>
             </a></li>
           </ul>
-        </section>
+        </details>
       </section>
-      <aside class="work-margin" aria-label="Milestones and tic-tac-toe">
+      <aside class="work-margin" aria-label="Milestones, writing and tic-tac-toe">
         <section class="milestone-page" id="milestones" aria-labelledby="milestones-title">
           <span class="washi" aria-hidden="true"></span>
           <h2 id="milestones-title">Milestones</h2>
           <ul class="milestone-list">
             <li><strong>Smart India Hackathon finalist</strong><span>2026</span></li>
+            <li><strong>HackerRank</strong><span>5-star badge in C++</span></li>
             <li><strong>Avishkar Hackathon</strong><span>Institute-level round</span></li>
             <li><a href="projects/civic-reporting.html"><strong>La Trobe Grand Challenge</strong></a><span>Civic reporting team lead</span></li>
           </ul>
         </section>
+        <a class="writing-note" href="post.html?id=2026-11-21-when-two-spreadsheet-rows-are-one-record">
+          <span class="paperclip" aria-hidden="true"></span>
+          <span class="notebook-label">From the blog</span>
+          <strong>When two spreadsheet rows are really one record</strong>
+          <span>Should <code>CV-017</code> and <code>cv-017</code> share a key? It depends on who issued the ID.</span>
+          <span class="text-link">Read the post <span aria-hidden="true">→</span></span>
+        </a>
         <a class="desk-game-link" id="desk-game" href="play/tic-tac-toe.html">
           <span class="washi" aria-hidden="true"></span>
           <span><strong>Tic-tac-toe</strong><small>Play a round with Kitty</small></span>
@@ -183,10 +247,15 @@
     <section class="container notebook-contact" id="contact" aria-labelledby="contact-title">
       <div>
         <h2 id="contact-title">Let’s talk.</h2>
-        <p>I’m looking for internships in data engineering, backend, and full-stack development.</p>
+        <p>I’m looking for an internship in data engineering, backend or full-stack development.</p>
+        <div class="email-actions">
+          <a id="email" href="mailto:swastika.sinha137@gmail.com">swastika.sinha137@gmail.com</a>
+          <button class="desk-button" id="copy-email" type="button" hidden>Copy email</button>
+          <span id="copy-status" role="status"></span>
+        </div>
       </div>
       <div class="link-row">
-        <a class="button ink-button" href="mailto:swastika.sinha137@gmail.com">Email me</a>
+        <a class="button ink-button" href="assets/swastika-sinha-resume.pdf" download>Download résumé <span aria-hidden="true">↓</span></a>
         <a class="text-link" href="https://www.linkedin.com/in/swastikasinha137/">LinkedIn</a>
         <a class="text-link" href="https://github.com/Swastika8">GitHub</a>
       </div>

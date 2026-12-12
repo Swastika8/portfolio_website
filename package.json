@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "start": "node scripts/local-preview.mjs",
+    "test": "node --test",
     "build": "node scripts/build-vercel.mjs"
   },
   "engines": {
