@@ -48,7 +48,7 @@
     <div class="container case-body">
       <article class="paper case-paper">
         <h2>From orbit data to a 3D view</h2>
-        <p>I worked across the stack, from FastAPI endpoints and PostgreSQL queries to the Three.js viewer. The project uses SGP4 to estimate where satellites will be at a given time, then displays those positions in the viewer.</p>
+        <p>I worked across the stack, from FastAPI endpoints and indexed PostgreSQL queries to the Three.js viewer. ORION uses SGP4 to estimate positions for a catalog of 19,000+ orbital objects and displays them in the viewer.</p>
 
         <h2>Finding nearby objects</h2>
         <p>Checking every possible pair gets expensive as the object catalog grows. I used a SciPy KDTree to look up nearby objects and narrow the set of pairs the system needs to check.</p>

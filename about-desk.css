@@ -225,8 +225,17 @@
   border-top: 0.15rem solid #ba9454;
 }
 .desk-experience h2 { margin-bottom: 0.82rem; }
-.desk-experience h3 { font-size: clamp(1.95rem, 3.8vw, 2.85rem); }
+.desk-experience h3 { font-size: clamp(1.8rem, 3.3vw, 2.5rem); text-wrap: balance; }
 .desk-experience time { color: inherit; }
+.experience-entry { scroll-margin-block-start: 6rem; }
+.experience-entry + .experience-entry {
+  margin-top: 1.4rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid #ba945479;
+}
+.experience-details { margin: 0; padding-inline-start: 1.2rem; }
+.experience-details li + li { margin-top: 0.48rem; }
+.experience-details li::marker { color: #82546c; }
 
 .desk-toolkit {
   grid-column: 9 / 13;
